@@ -10,10 +10,9 @@ Agents:
 import os
 
 from crewai import Agent, LLM
-from crewai_tools import SerperDevTool
 
 
-def create_search_agent() -> Agent:
+def create_search_agent(tools: [Tool]) -> Agent:
     return Agent(
         role="Search Agent",
         goal="Meticulously search official sources to find comprehensive and accurate metadata (authors, publisher, publication date, ISBN, and language) for a given book title.",
@@ -26,13 +25,14 @@ def create_search_agent() -> Agent:
             base_url=os.getenv("SEARCH_AGENT_LLM_BASE_URL", "http://localhost:11434"),
             temperature=0.5,
         ),
-        tools=[SerperDevTool()],
+        tools=tools,
         verbose=True,
         memory=True,
+        allow_delegation=False
     )
 
 
-def create_verify_agent() -> Agent:
+def create_verify_agent(tools: [Tool]) -> Agent:
     return Agent(
         role="Verification Agent",
         goal="Meticulously cross-check the metadata (authors, publisher, publication date, ISBN, and language) "
@@ -46,7 +46,8 @@ def create_verify_agent() -> Agent:
             base_url=os.getenv("VERIFY_AGENT_LLM_BASE_URL", "http://localhost:11434"),
             temperature=0.3,
         ),
-        tools=[SerperDevTool()],
+        tools=tools,
         verbose=True,
         memory=True,
+        allow_delegation=False
     )
