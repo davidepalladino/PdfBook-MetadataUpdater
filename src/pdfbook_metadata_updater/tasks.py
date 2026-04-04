@@ -19,8 +19,8 @@ from crewai import Task
 
 
 def create_search_task(title: str) -> Task:
-    pass
+	pass
 
 
 def create_verify_task(title: str) -> Task:
-    pass
+	pass

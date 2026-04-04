@@ -18,4 +18,4 @@ import fitz  # PyMuPDF
 
 
 def update_pdf_metadata(pdf_path: Path, metadata: dict[str, Any]) -> None:
-    pass
+	pass

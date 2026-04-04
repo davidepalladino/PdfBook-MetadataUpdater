@@ -14,8 +14,8 @@ from crewai import Crew
 
 
 class BookMetadataCrew:
-    def __init__(self, title: str) -> None:
-        self.title = title
+	def __init__(self, title: str) -> None:
+		self.title = title
 
-    def run(self) -> dict[str, Any]:
-        pass
+	def run(self) -> dict[str, Any]:
+		pass

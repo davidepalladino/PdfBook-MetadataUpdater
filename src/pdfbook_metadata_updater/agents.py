@@ -7,12 +7,46 @@ Agents:
                      web sources to confirm accuracy.
 """
 
-from crewai import Agent
+import os
+
+from crewai import Agent, LLM
+from crewai_tools import SerperDevTool
 
 
 def create_search_agent() -> Agent:
-    pass
+    return Agent(
+        role="Search Agent",
+        goal="Meticulously search official sources to find comprehensive and accurate metadata (authors, publisher, publication date, ISBN, and language) for a given book title.",
+        backstory="You are an expert literary researcher with a knack for finding precise book metadata. "
+                  "Your goal is to meticulously search official stores to find comprehensive details for a given book title. "
+                  "You must extract all required fields (authors, publisher, publication date, ISBN, language) "
+                  "completely and accurately, without including extraneous words before or after the input.",
+        llm=LLM(
+            model=os.getenv("SEARCH_AGENT_LLM_MODEL", "ollama/gemma4:e2b"),
+            base_url=os.getenv("SEARCH_AGENT_LLM_BASE_URL", "http://localhost:11434"),
+            temperature=0.5,
+        ),
+        tools=[SerperDevTool()],
+        verbose=True,
+        memory=True,
+    )
 
 
 def create_verify_agent() -> Agent:
-    pass
+    return Agent(
+        role="Verification Agent",
+        goal="Meticulously cross-check the metadata (authors, publisher, publication date, ISBN, and language) "
+             "collected by the search agent against additional web sources to confirm its accuracy.",
+        backstory="You are an expert fact-checker and literary analyst. Your task is to take the metadata "
+                  "gathered by another agent and perform rigorous cross-referencing using search tools to ensure all "
+                  "details are accurate and sourced from reliable web information. You must be critical and confirm "
+                  "all extracted fields.",
+        llm=LLM(
+            model=os.getenv("VERIFY_AGENT_LLM_MODEL", "ollama/gemma4:e4b"),
+            base_url=os.getenv("VERIFY_AGENT_LLM_BASE_URL", "http://localhost:11434"),
+            temperature=0.3,
+        ),
+        tools=[SerperDevTool()],
+        verbose=True,
+        memory=True,
+    )

@@ -2,9 +2,9 @@
 name = "pdfbook-metadata-updater"
 version = "0.1.0"
 description = "CLI tool to search, verify and update metadata in PDF book files using CrewAI agents."
-requires-python = ">=3.10"
+requires-python = "==3.12"
 dependencies = [
-    "crewai>=0.80.0",
+    "crewai[litellm]>=0.80.0",
     "crewai-tools>=0.17.0",
     "pymupdf>=1.24.0",
 ]
