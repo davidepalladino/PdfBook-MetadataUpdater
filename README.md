@@ -1,15 +1,16 @@
 # PdfBook-MetadataUpdater
 
-A CLI tool that uses **CrewAI** agents to search and verify book metadata on the web, then writes the validated information into a PDF file's metadata.
+A CLI tool that uses **CrewAI** agents to search and verify book metadata on the web, then writes the validated
+information into a PDF file's metadata.
 
 ## How it works
 
 ```
-Input: <pdf_path> <title>
+Input: <pdf_path> <title> <publisher>
          │
          ▼
 ┌─────────────────────┐
-│   Search Agent      │  Searches the web for: authors, publisher,
+│   Search Agent      │  Searches the web for: authors, 
 │                     │  publication date, ISBN, language.
 └────────┬────────────┘
          │
@@ -48,7 +49,20 @@ PdfBook-MetadataUpdater/
 └── pyproject.toml
 ```
 
-## Setup
+## Setup & Prerequisites
+
+Before running the tool, please ensure the following prerequisites are met:
+
+### 1. Environment Variables
+
+The following environment variables must be set in a `.env` file located in the project root:
+
+- **Web Search API Key**: Required for the search tool (`SERPER_API_KEY`).
+- **LLM Model Configuration**: Define the models for the search and verification agents.
+    - _Defaults_: `SEARCH_AGENT_MODEL=ollama/gemma4:e2b` and `VERIFY_AGENT_MODEL=ollama/gemma4:e4b-it-q8_0`
+- **Base URL**: The local base URL for the Ollama service (default: `OLLAMA_BASE_URL=http://127.0.0.1:11434`)
+
+### 2. Installation
 
 ```bash
 # Create virtual environment
@@ -58,21 +72,18 @@ make install
 make sync
 ```
 
-> Requires an API key for the web search tool used by the agents (e.g. `SERPER_API_KEY`).
-> Add it to a `.env` file at the project root.
-
 ## Usage
 
 ```bash
-uv run pdfbook-updater path/to/book.pdf "Book Title"
+uv run pdfbook-updater path/to/book.pdf "Book Title" "Book Publisher"
 ```
 
 ## Development
 
-| Command          | Description                  |
-|------------------|------------------------------|
-| `make sync`      | Install / sync dependencies  |
-| `make lint`      | Run Ruff linter              |
-| `make format`    | Run Ruff formatter           |
-| `make type-check`| Run mypy type checker        |
-| `make build`     | Build wheel/sdist            |
+| Command           | Description                 |
+|-------------------|-----------------------------|
+| `make sync`       | Install / sync dependencies |
+| `make lint`       | Run Ruff linter             |
+| `make format`     | Run Ruff formatter          |
+| `make type-check` | Run mypy type checker       |
+| `make build`      | Build wheel/sdist           |

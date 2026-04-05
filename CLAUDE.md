@@ -6,21 +6,21 @@ CLI tool to search, verify and update metadata in PDF book files using CrewAI ag
 
 Two sequential CrewAI agents followed by a manual PDF update step:
 
-1. **search_agent** (`agents.py`) — searches the web for book metadata given a title.
+1. **search_agent** (`agents.py`) — searches the web for book metadata given a title and publisher.
 2. **verify_agent** (`agents.py`) — cross-checks the collected metadata against additional sources.
 3. **User confirmation** (`main.py`) — displays metadata as JSON; loops back if rejected.
 4. **pdf_updater** (`pdf_updater.py`) — writes validated metadata into the PDF via PyMuPDF (no agent).
 
 ### Metadata fields
 
-| Field              | Key                |
-|--------------------|--------------------|
-| Title              | `title`            |
-| Authors            | `authors` (list)   |
-| Publisher          | `publisher`        |
-| Publication date   | `publication_date` |
-| ISBN               | `isbn`             |
-| Language           | `language`         |
+| Field            | Key                |
+|------------------|--------------------|
+| Title            | `title`            |
+| Authors          | `authors` (list)   |
+| Publisher        | `publisher`        |
+| Publication date | `publication_date` |
+| ISBN             | `isbn`             |
+| Language         | `language`         |
 
 ## Project Structure
 
@@ -39,15 +39,15 @@ pyproject.toml
 
 ## Dev Commands
 
-| Command           | Action                            |
-|-------------------|-----------------------------------|
-| `make install`    | Create / reuse virtualenv         |
-| `make install-clean` | Fresh virtualenv               |
-| `make sync`       | Install dependencies from pyproject.toml |
-| `make lint`       | `uvx ruff check .`                |
-| `make format`     | `uvx ruff format .`               |
-| `make type-check` | `uvx mypy src/`                   |
-| `make build`      | Build wheel/sdist                 |
+| Command              | Action                                   |
+|----------------------|------------------------------------------|
+| `make install`       | Create / reuse virtualenv                |
+| `make install-clean` | Fresh virtualenv                         |
+| `make sync`          | Install dependencies from pyproject.toml |
+| `make lint`          | `uvx ruff check .`                       |
+| `make format`        | `uvx ruff format .`                      |
+| `make type-check`    | `uvx mypy src/`                          |
+| `make build`         | Build wheel/sdist                        |
 
 ## Stack
 
