@@ -75,7 +75,7 @@ make sync
 ## Usage
 
 ```bash
-uv run pdfbook-updater path/to/book.pdf "Book Title" "Book Publisher"
+uv run pdfbook-updater --input=<path/to/pdf> --title=<title> --publisher=<publisher>
 ```
 
 ## Development
