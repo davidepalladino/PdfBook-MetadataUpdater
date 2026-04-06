@@ -3,10 +3,13 @@
 A CLI tool that uses **CrewAI** agents to search and verify book metadata on the web, then writes the validated
 information into a PDF file's metadata.
 
+**Disclaimer:** This project is experimental and is designed for practicing concepts related to a specific
+certification. The code may require significant improvement.
+
 ## How it works
 
 ```
-Input: <pdf_path> <title> <publisher>
+Input: <pdf_path> <publisher> [<title>]
          │
          ▼
 ┌─────────────────────┐
@@ -75,8 +78,10 @@ make sync
 ## Usage
 
 ```bash
-uv run pdfbook-updater --input=<path/to/pdf> --title=<title> --publisher=<publisher>
+uv run pdfbook-updater --input=<path/to/pdf> --publisher=<publisher> [--title=<title>]
 ```
+
+If title isn't provided, uses the name file without extension.
 
 ## Development
 

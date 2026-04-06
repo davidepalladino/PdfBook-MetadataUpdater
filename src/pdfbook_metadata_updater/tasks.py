@@ -27,7 +27,8 @@ def create_search_task(tools: list[BaseTool], agent: BaseAgent) -> Task:
         description="Search only official sources to accurately find the authors, publication date, ISBN, "
                     "and language for the following book {title} published by {publisher}. Do not use unofficial sources.",
         expected_output='A JSON object with the following keys: "title", "authors" (array of strings), "publisher" '
-                        '(string), "publication_date" (string as YYYY-MM-DD), "isbn" (string), and "language" (string).',
+                        '(string), "publication_date" (string as YYYY-MM-DDTHH:mm:ss), "isbn" (string), and "language" (string). '
+                        'The "language" must be in two letters, e.g. "it" or "en". All fields are required.',
         tools=tools,
         agent=agent,
     )
@@ -36,9 +37,10 @@ def create_search_task(tools: list[BaseTool], agent: BaseAgent) -> Task:
 def create_verify_task(tools: list[BaseTool], agent: BaseAgent) -> Task:
     return Task(
         description="Using the previous JSON result, make a crosscheck to validate the info for the book {title}, "
-                    "published by {publisher}",
+                    "published by {publisher}.",
         expected_output='A JSON object with the following keys: "title", "authors" (array of strings), "publisher" '
-                        '(string), "publication_date" (string as YYYY-MM-DD), "isbn" (string), and "language" (string).',
+                        '(string), "publication_date" (string as YYYY-MM-DDTHH:mm:ss), "isbn" (string), and "language" (string). '
+                        'The "language" must be in two letters, e.g. "it" or "en". All fields are required.',
         tools=tools,
         agent=agent,
         output_json=MetadataResult,
@@ -52,3 +54,4 @@ class MetadataResult(BaseModel):
     publisher: str
     publication_date: str
     language: str
+    isbn: str
