@@ -11,6 +11,13 @@ from typing import Any
 
 
 def update_pdf_metadata(pdf_path: Path, new_metadata: dict[str, Any]) -> None:
+    """
+    Updates the metadata for a specified PDF file, creating a backup before modification.
+
+    :param pdf_path: The path to the PDF file whose metadata is to be updated.
+    :param new_metadata: A dictionary containing the metadata to be applied to the PDF.
+    :return: None
+    """
     namefile = pdf_path.name
     name, ext = namefile.rsplit(".", 1)
     new_file_path = pdf_path.parent / f"{name}-backup.{ext}"
@@ -29,6 +36,13 @@ def update_pdf_metadata(pdf_path: Path, new_metadata: dict[str, Any]) -> None:
 
 
 def _update_metadata(metadata: dict, new_metadata: dict) -> dict:
+    """
+    Updates the provided metadata dictionary with information from a new metadata dictionary.
+
+    :param metadata: The original metadata dictionary to be updated.
+    :param new_metadata: A dictionary containing new metadata fields to merge into the original dictionary.
+    :return: The updated metadata dictionary.
+    """
     metadata["title"] = new_metadata.get("title", "")
     if "authors" in new_metadata and new_metadata["authors"]:
         metadata["author"] = ", ".join(new_metadata["authors"])
@@ -36,13 +50,21 @@ def _update_metadata(metadata: dict, new_metadata: dict) -> dict:
         metadata["creationDate"] = new_metadata["publication_date"]
     if new_metadata.get("isbn"):
         metadata["keywords"] = str(new_metadata["isbn"])
-    if new_metadata.get("publisher"):
-        metadata["subject"] = new_metadata["publisher"]
+    if new_metadata.get("subject"):
+        metadata["subject"] = new_metadata["subject"]
 
     return metadata
 
 
 def _generate_xml_metadata(new_metadata: dict) -> str:
+    """
+    Generates an XML string containing XMP metadata based on the provided dictionary.
+
+    :param new_metadata: A dictionary containing metadata fields such as title, authors, language, publisher, publication_date, and isbn.
+    :type new_metadata: dict
+    :return: A string containing the generated XML metadata in RDF format.
+    :rtype: str
+    """
     def _xml_escape(text: str) -> str:
         return (text
                 .replace("&", "&amp;")

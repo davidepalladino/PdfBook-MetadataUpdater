@@ -45,7 +45,6 @@ PdfBook-MetadataUpdater/
 │       ├── crew.py          # Crew orchestration
 │       ├── tui.py           # Terminal UI to simplify the input
 │       └── pdf_updater.py   # PDF metadata writer (PyMuPDF)
-├── tests/
 ├── Makefile
 ├── ruff.toml
 └── pyproject.toml

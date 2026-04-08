@@ -17,9 +17,23 @@ from typing import Any
 
 
 class BookMetadataCrew:
+    """
+    Manages a crew of agents and tasks to execute a search and verification process
+    for book metadata.
+
+    This class initializes specialized search and verification agents and tasks,
+    and combines them into a Crew to automate a workflow based on provided inputs
+    such as a book title and publisher.
+    """
     _crew: Crew
 
     def __init__(self) -> None:
+        """
+        Initializes the crew with necessary tools, agents, and tasks.
+
+        This method sets up the required tools, initializes search and verification agents, creates corresponding search
+        and verification tasks, and finally instantiates the main Crew object with sequential processing.
+        """
         tools: list[BaseTool] = [SerperDevTool()]
 
         search_agent = create_search_agent(tools)
@@ -36,6 +50,16 @@ class BookMetadataCrew:
         )
 
     def run(self, title: str, publisher: str) -> dict[str, Any]:
+        """
+        Initiates the crew kickoff process using the provided title and publisher information.
+
+        :param title: The title string to be used for the process.
+        :type title: str
+        :param publisher: The publisher string to be used for the process.
+        :type publisher: str
+        :return: A dictionary containing the JSON representation of the kickoff result.
+        :rtype: dict[str, Any]
+        """
         result = self._crew.kickoff(inputs={
             'title': title,
             'publisher': publisher

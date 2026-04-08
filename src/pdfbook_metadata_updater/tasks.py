@@ -23,35 +23,52 @@ from typing import Sequence
 
 
 def create_search_task(tools: list[BaseTool], agent: BaseAgent) -> Task:
+    """
+    Create a search task based on provided tools and an agent.
+
+    :param tools: A list of tools to be used in the search.
+    :param agent: The agent to be used for performing the search.
+    :return: The resulting Task object.
+    """
     return Task(
         description="Search only official sources to accurately find the authors, publication date, ISBN, "
-                    "and language for the following book {title} published by {publisher}. Do not use unofficial sources.",
+                    "and language for the following book '{title}' published by '{publisher}'. Do not use unofficial sources.",
         expected_output='A JSON object with the following keys: "title", "authors" (array of strings), "publisher" '
-                        '(string), "publication_date" (string as YYYY-MM-DDTHH:mm:ss), "isbn" (string), and "language" (string). '
+                        '(string), "publication_date" (string as YYYY-MM-DDTHH:mm:ss), "isbn" (string), "language" (string) '
+                        'and "subject" (string).'
                         'The "language" must be in two letters, e.g. "it" or "en". All fields are required.',
         tools=tools,
         agent=agent,
+        output_json=_MetadataResult,
     )
 
 
 def create_verify_task(tools: list[BaseTool], agent: BaseAgent) -> Task:
+    """
+    :summary: Create a task requiring a crosscheck validation based on previous JSON results for book information.
+    :param tools: A list of tools to be used in the task.
+    :param agent: The agent to which the task is assigned.
+    :return: An instance of Task representing the generated verification task.
+    """
     return Task(
-        description="Using the previous JSON result, make a crosscheck to validate the info for the book {title}, "
-                    "published by {publisher}.",
+        description="Using the previous JSON result, make a crosscheck to validate the info for the book '{title}', "
+                    "published by '{publisher}'. All fields must be provided.",
         expected_output='A JSON object with the following keys: "title", "authors" (array of strings), "publisher" '
-                        '(string), "publication_date" (string as YYYY-MM-DDTHH:mm:ss), "isbn" (string), and "language" (string). '
+                        '(string), "publication_date" (string as YYYY-MM-DDTHH:mm:ss), "isbn" (string), "language" (string) '
+                        'and "subject" (string).'
                         'The "language" must be in two letters, e.g. "it" or "en". All fields are required.',
         tools=tools,
         agent=agent,
-        output_json=MetadataResult,
+        output_json=_MetadataResult,
         human_input=True,
     )
 
 
-class MetadataResult(BaseModel):
+class _MetadataResult(BaseModel):
     title: str
     authors: Sequence[str]
     publisher: str
     publication_date: str
-    language: str
     isbn: str
+    language: str
+    subject: str

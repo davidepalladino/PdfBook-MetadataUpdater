@@ -29,7 +29,6 @@ src/pdfbook_metadata_updater/
 ├── crew.py          # BookMetadataCrew.run() → dict
 ├── tui.py           # terminal UI for file selection and publisher typing
 └── pdf_updater.py   # update_pdf_metadata(pdf_path, metadata)
-tests/
 Makefile
 pyproject.toml
 ruff.toml
@@ -53,5 +52,4 @@ ruff.toml
 - **PDF library**: PyMuPDF (`fitz`)
 - **Linter / formatter**: Ruff
 - **Type checker**: mypy
-- **Tests**: pytest
 - **Python**: ≥ 3.10

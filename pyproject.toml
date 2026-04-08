@@ -21,7 +21,6 @@ packages = ["src/pdfbook_metadata_updater"]
 
 [dependency-groups]
 dev = [
-    "pytest>=8.0.0",
     "mypy>=1.10.0",
     "ruff>=0.4.0",
 ]

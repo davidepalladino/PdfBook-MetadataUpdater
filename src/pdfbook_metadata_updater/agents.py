@@ -14,10 +14,18 @@ from crewai.tools import BaseTool
 
 
 def create_search_agent(tools: list[BaseTool]) -> Agent:
+    """
+    Creates a configured Search Agent ready to perform literary metadata searches.
+
+    :param tools: A list of tools that the agent will have access to for searching.
+    :type tools: list[BaseTool]
+    :return: An initialized Agent object configured for searching book metadata.
+    :rtype: Agent
+    """
     return Agent(
         role="Search Agent",
         goal="Meticulously search official sources to find comprehensive and accurate metadata (authors, publication "
-             "date, ISBN, and language) for a given book title and publisher.",
+             "date, ISBN, language and subject) for a given book title and publisher.",
         backstory="You are an expert literary researcher with a knack for finding precise book metadata. "
                   "Your goal is to meticulously search official stores to find comprehensive details for a given book "
                   "title and publisher. You must extract all required fields (authors, publication date, "
@@ -35,9 +43,17 @@ def create_search_agent(tools: list[BaseTool]) -> Agent:
 
 
 def create_verify_agent(tools: list[BaseTool]) -> Agent:
+    """
+    Create a new Agent configured specifically for verification tasks.
+
+    :param tools: A list of tools to be provided to the agent for cross-referencing.
+    :type tools: list[BaseTool]
+    :return: An initialized Agent object ready for verification tasks.
+    :rtype: Agent
+    """
     return Agent(
         role="Verification Agent",
-        goal="Meticulously cross-check the metadata (authors, publication date, ISBN, and language) "
+        goal="Meticulously cross-check the metadata (authors, publication date, ISBN, language and subject) "
              "collected by the search agent against additional web sources to confirm its accuracy.",
         backstory="You are an expert fact-checker and literary analyst. Your task is to take the metadata "
                   "gathered by another agent and perform rigorous cross-referencing using search tools to ensure all "
