@@ -1,5 +1,4 @@
 # PdfBook-MetadataUpdater
-
 A CLI tool that uses **CrewAI** agents to search and verify book metadata on the web, then writes the validated
 information into a PDF file's metadata.
 
@@ -7,9 +6,8 @@ information into a PDF file's metadata.
 certification. The code may require significant improvement.
 
 ## How it works
-
 ```
-Input: <pdf_path> <publisher> [<title>]
+Input: <pdf_path> <publisher> [<title>] OR <dir_path>
          │
          ▼
 ┌─────────────────────┐
@@ -36,7 +34,6 @@ Update PDF
 ```
 
 ## Project Structure
-
 ```
 PdfBook-MetadataUpdater/
 ├── src/
@@ -46,18 +43,18 @@ PdfBook-MetadataUpdater/
 │       ├── agents.py        # CrewAI agent definitions
 │       ├── tasks.py         # CrewAI task definitions
 │       ├── crew.py          # Crew orchestration
+│       ├── tui.py           # Terminal UI to simplify the input
 │       └── pdf_updater.py   # PDF metadata writer (PyMuPDF)
 ├── tests/
 ├── Makefile
+├── ruff.toml
 └── pyproject.toml
 ```
 
 ## Setup & Prerequisites
-
 Before running the tool, please ensure the following prerequisites are met:
 
 ### 1. Environment Variables
-
 The following environment variables must be set in a `.env` file located in the project root:
 
 - **Web Search API Key**: Required for the search tool (`SERPER_API_KEY`).
@@ -66,7 +63,6 @@ The following environment variables must be set in a `.env` file located in the 
 - **Base URL**: The local base URL for the Ollama service (default: `OLLAMA_BASE_URL=http://127.0.0.1:11434`)
 
 ### 2. Installation
-
 ```bash
 # Create virtual environment
 make install
@@ -76,15 +72,20 @@ make sync
 ```
 
 ## Usage
-
+### Fast road
 ```bash
 uv run pdfbook-updater --input=<path/to/pdf> --publisher=<publisher> [--title=<title>]
 ```
 
 If title isn't provided, uses the name file without extension.
 
-## Development
+### Terminal UI
+```bash
+uv run pdfbook-updater --tui --input=<path/to/folder> 
 
+```
+
+## Development
 | Command           | Description                 |
 |-------------------|-----------------------------|
 | `make sync`       | Install / sync dependencies |

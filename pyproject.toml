@@ -2,7 +2,7 @@
 name = "pdfbook-metadata-updater"
 version = "0.1.0"
 description = "CLI tool to search, verify and update metadata in PDF book files using CrewAI agents."
-requires-python = "==3.12"
+requires-python = "==3.12.0"
 dependencies = [
     "crewai[litellm]>=1.13.0",
     "crewai-tools>=0.17.0",
@@ -19,8 +19,8 @@ build-backend = "hatchling.build"
 [tool.hatch.build.targets.wheel]
 packages = ["src/pdfbook_metadata_updater"]
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
     "pytest>=8.0.0",
     "mypy>=1.10.0",
     "ruff>=0.4.0",

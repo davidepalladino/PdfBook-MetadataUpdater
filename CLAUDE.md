@@ -1,9 +1,7 @@
 # PdfBook-MetadataUpdater
-
 CLI tool to search, verify and update metadata in PDF book files using CrewAI agents.
 
 ## Architecture
-
 Two sequential CrewAI agents followed by a manual PDF update step:
 
 1. **search_agent** (`agents.py`) — searches the web for book metadata given a title and publisher.
@@ -12,7 +10,6 @@ Two sequential CrewAI agents followed by a manual PDF update step:
 4. **pdf_updater** (`pdf_updater.py`) — writes validated metadata into the PDF via PyMuPDF (no agent).
 
 ### Metadata fields
-
 | Field            | Key                |
 |------------------|--------------------|
 | Title            | `title`            |
@@ -23,7 +20,6 @@ Two sequential CrewAI agents followed by a manual PDF update step:
 | Language         | `language`         |
 
 ## Project Structure
-
 ```
 src/pdfbook_metadata_updater/
 ├── __init__.py
@@ -31,14 +27,15 @@ src/pdfbook_metadata_updater/
 ├── agents.py        # create_search_agent(), create_verify_agent()
 ├── tasks.py         # create_search_task(), create_verify_task()
 ├── crew.py          # BookMetadataCrew.run() → dict
+├── tui.py           # terminal UI for file selection and publisher typing
 └── pdf_updater.py   # update_pdf_metadata(pdf_path, metadata)
 tests/
 Makefile
 pyproject.toml
+ruff.toml
 ```
 
 ## Dev Commands
-
 | Command              | Action                                   |
 |----------------------|------------------------------------------|
 | `make install`       | Create / reuse virtualenv                |
