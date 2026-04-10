@@ -19,14 +19,14 @@ from typing import Callable, Generic, TypeVar
 T = TypeVar("T")
 
 # ── Box-drawing chars (double line) ─────────────────────────────────────────
-_TL = "╔"
-_TR = "╗"
-_BL = "╚"
-_BR = "╝"
-_H  = "═"
-_V  = "║"
-_ML = "╠"
-_MR = "╣"
+_TL = "┌"
+_TR = "┐"
+_BL = "└"
+_BR = "┘"
+_H  = "─"
+_V  = "│"
+_ML = "├"
+_MR = "┤"
 
 
 class _BaseTUIPanel(ABC, Generic[T]):
@@ -80,10 +80,8 @@ class _BaseTUIPanel(ABC, Generic[T]):
             stdscr.addch(row, w - 1, _V)
 
         # ── Title bar (row 1) ─────────────────────────────────────────────
-        title_text = f"  {self._title}"
-        stdscr.addstr(1, 1, title_text[: w - 2], curses.A_BOLD)
-        # Separator below title
-        stdscr.addstr(2, 0, _ML + _H * (w - 2) + _MR)
+        title_text = f" 📕 {self._title}   "
+        stdscr.addstr(0, round((w / 2) - len(title_text) / 2), title_text[: w - 2], curses.A_BOLD)
 
         # ── Optional extra header rows (e.g. directory path) ─────────────
         content_top = 3
@@ -162,8 +160,8 @@ class FileBrowser(_BaseTUIPanel[Path]):
             )
 
             # Directory path in the extra header row
-            dir_str = f"  {self._directory}"
-            stdscr.addstr(3, 1, dir_str[: w - 2])
+            dir_str = f"  📂 {self._directory.resolve()}"
+            stdscr.addstr(2, 1, dir_str[: w - 2])
 
             visible_rows = bottom - top + 1
 
@@ -194,7 +192,7 @@ class FileBrowser(_BaseTUIPanel[Path]):
                     break
                 entry = self._entries[entry_idx]
                 name = entry.name
-                prefix = " ► " if entry_idx == selected else "   "
+                prefix = "   " if entry_idx == selected else "   "
                 line = (prefix + name)[: right - left]
                 attr = curses.A_REVERSE if entry_idx == selected else curses.A_NORMAL
                 stdscr.addstr(top + row_idx, left, line.ljust(right - left), attr)
@@ -232,9 +230,10 @@ class TextInputPrompt(_BaseTUIPanel[str]):
 
     _FOOTER = ["[Enter]  Confirm", "[Esc]  Cancel"]
 
-    def __init__(self, question: str, title: str = "Input") -> None:
+    def __init__(self, question: str, hint: str = None, title: str = "Input") -> None:
         super().__init__(title)
         self._question = question
+        self._hint = hint
 
     def _main(self, stdscr: "curses.window") -> str | None:
         curses.curs_set(1)
@@ -243,8 +242,6 @@ class TextInputPrompt(_BaseTUIPanel[str]):
         buffer: list[str] = []
 
         while True:
-            h, w = stdscr.getmaxyx()
-
             top, bottom, left, right = self._draw_chrome(stdscr, self._FOOTER)
 
             content_h = bottom - top + 1
@@ -252,30 +249,37 @@ class TextInputPrompt(_BaseTUIPanel[str]):
 
             # ── Vertically centre the question + input box ────────────────
             block_h = 4   # label row + top border + input row + bottom border
-            start_row = top + max(0, (content_h - block_h) // 2)
+            start_row_label = top + max(0, (content_h - block_h) // 2)
 
             # Question label
             label = f"  {self._question}:"
-            stdscr.addstr(start_row, left, label[: content_w])
+            stdscr.addstr(start_row_label, left, label[: content_w])
+
+            # Question hint
+            if self._hint is not None:
+                start_row_hint = start_row_label + 4
+                hint = f" 💡 {self._hint}"
+                # hint = f"  {self._hint}"
+                stdscr.addstr(start_row_hint, left + 1, hint[: content_w], curses.A_ITALIC)
 
             # Input box borders
             box_left  = left + 2
             box_right = right - 2
             box_w     = box_right - box_left
-            input_row = start_row + 2
+            input_row = start_row_label + 2
 
-            stdscr.addstr(start_row + 1, box_left, _TL + _H * box_w + _TR)
+            stdscr.addstr(start_row_label + 1, box_left, _TL + _H * box_w + _TR)
             stdscr.addstr(input_row,     box_left, _V)
             stdscr.addstr(input_row,     box_right + 1, _V)
-            stdscr.addstr(start_row + 3, box_left, _BL + _H * box_w + _BR)
+            stdscr.addstr(start_row_label + 3, box_left, _BL + _H * box_w + _BR)
 
             # Current buffer text inside the box
             text = "".join(buffer)
             visible_text = text[max(0, len(text) - box_w):]
-            stdscr.addstr(input_row, box_left + 1, visible_text.ljust(box_w))
+            stdscr.addstr(input_row, box_left + 2, visible_text.ljust(box_w - 1))
 
             # Position cursor
-            cursor_col = box_left + 1 + min(len(visible_text), box_w - 1)
+            cursor_col = box_left + 2 + min(len(visible_text), box_w - 1)
             stdscr.move(input_row, cursor_col)
 
             stdscr.refresh()

@@ -55,12 +55,19 @@ def main() -> None:
             question="Publisher",
             title=_APP_TITLE,
         ).run()
-        if publisher is None:
-            print("Operation cancelled.")
+        if publisher is None or not publisher.strip():
+            print("Publisher is mandatory and was not provided.")
             sys.exit(0)
 
+        title = TextInputPrompt(
+            question="Title",
+            hint="Leave empty to get the title from the file name.",
+            title=_APP_TITLE,
+        ).run()
+        if title is None or not title.strip():
+            title = selected.stem
+
         pdf_path = selected
-        title = selected.stem
     else:
         # ── Direct mode ───────────────────────────────────────────────────
         if not args.publisher:
@@ -75,7 +82,7 @@ def main() -> None:
         publisher = args.publisher
 
     crew = BookMetadataCrew()
-    metadata = crew.run(title, publisher)
+    metadata = crew.run(title.strip(), publisher.strip())
     update_pdf_metadata(pdf_path, metadata)
 
 
