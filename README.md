@@ -71,12 +71,13 @@ make sync
 ```
 
 ## Usage
+**Note:** If title isn't provided, uses the name file without extension.
+
 ### Fast road
 ```bash
 uv run pdfbook-updater --input=<path/to/pdf> --publisher=<publisher> [--title=<title>]
 ```
 
-If title isn't provided, uses the name file without extension.
 
 ### Terminal UI
 ```bash
