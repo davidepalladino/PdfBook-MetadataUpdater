@@ -31,7 +31,7 @@ def create_search_task(tools: list[BaseTool], agent: BaseAgent) -> Task:
     :return: The resulting Task object.
     """
     return Task(
-        description="Search only official sources to accurately find the authors, publication date, ISBN, "
+        description="Search on web only official sources to accurately find the authors, publication date, ISBN, "
                     "and language for the following book '{title}' published by '{publisher}'. Do not use unofficial sources.",
         expected_output='A JSON object with the following keys: "title", "authors" (array of strings), "publisher" '
                         '(string), "publication_date" (string as YYYY-MM-DDTHH:mm:ss), "isbn" (string), "language" (string) '
@@ -51,7 +51,7 @@ def create_verify_task(tools: list[BaseTool], agent: BaseAgent) -> Task:
     :return: An instance of Task representing the generated verification task.
     """
     return Task(
-        description="Using the previous JSON result, make a crosscheck to validate the info for the book '{title}', "
+        description="Using the previous JSON result, make a crosscheck on web to validate the info for the book '{title}', "
                     "published by '{publisher}'. All fields must be provided.",
         expected_output='A JSON object with the following keys: "title", "authors" (array of strings), "publisher" '
                         '(string), "publication_date" (string as YYYY-MM-DDTHH:mm:ss), "isbn" (string), "language" (string) '

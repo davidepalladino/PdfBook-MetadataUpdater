@@ -47,7 +47,6 @@ class BookMetadataCrew:
             tasks=[search_task, verify_task],
             process=Process.sequential,
             verbose=True,
-            memory=True
         )
 
     def run(self, title: str, publisher: str) -> dict[str, Any]:
