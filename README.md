@@ -1,9 +1,9 @@
 # PdfBook-MetadataUpdater
 A CLI tool that uses **CrewAI** agents to search and verify book metadata on the web, then writes the validated
-information into a PDF file's metadata.
+information into a PDF file's metadata. This is compliant with "Evaluator–optimizer loop" pattern.
 
-**Disclaimer:** This project is experimental and is designed for practicing concepts related to a specific
-certification. The code may require significant improvement.
+**Disclaimer:** This project is experimental and is designed for practicing concepts related to a [specific
+certification](https://www.educative.io/path/become-an-agentic-ai-expert). The code may require significant improvement.
 
 ## How it works
 ```
